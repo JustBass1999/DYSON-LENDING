@@ -1,0 +1,117 @@
+.news__container {
+  display: flex;
+  flex-direction: column;
+}
+
+.news__title {
+  margin-bottom: clamp(70px, 0.897rem + 2.9vw, 30px);
+}
+
+.news__list {
+  display: flex;
+  gap: clamp(15px, 0.729rem + 0.43vw, 20px);
+  margin-bottom: clamp(30px, 1.078rem + 3.27vw, 80px);
+  justify-content: space-between;
+}
+
+/* @media (width<=540px) {
+  .news__article:last-child {
+    display: none;
+  }
+} */
+
+.news__item {
+  flex: 1;
+  min-width: 0; /* Предотвращает вылазие флекс-элементов */
+}
+
+.news__article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 30px;
+}
+
+@media (width<=768px) {
+  .news__image {
+    margin-bottom: 20px;
+  }
+}
+
+.news__date {
+  display: block;
+  padding-bottom: 20px;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 150%;
+  color: #909090;
+}
+
+@media (width<=768px) {
+  .news__date {
+    font-size: 12px;
+  }
+}
+
+@media (width<=390px) {
+  .news__date {
+    padding-bottom: 6px;
+  }
+}
+
+.news__article-title {
+  padding-bottom: 15px;
+  font-weight: 600;
+  font-size: clamp(12px, 0.417rem + 0.69vw, 20px);
+  line-height: 120%;
+}
+
+@media (width<=390px) {
+  .news__article-title {
+    padding-bottom: 6px;
+  }
+}
+
+.news__article-text {
+  margin-bottom: 20px;
+  font-weight: 300;
+  font-size: clamp(10px, 0.498rem + 0.52vw, 18px);
+  line-height: 120%;
+  text-align: start;
+  /* Многострочное обрезание текста на средних экранах */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (width<=768px) {
+  .news__article-text {
+    margin-bottom: 15px;
+  }
+}
+.news__article-link {
+  display: inline-block; /* или inline-flex */
+  width: fit-content; /* ширина по содержимому */
+  margin-top: auto; /*  прижмет кнопку к самому низу карточки красиво */
+}
+
+.news__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.news__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  text-decoration: none;
+  text-wrap: nowrap;
+}

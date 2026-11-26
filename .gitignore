@@ -1,0 +1,12 @@
+# Системные файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Временные файлы и кэш
+*.log
+*.tmp
+*.bak
+*.swp
