@@ -1,0 +1,334 @@
+<section class="offers">
+  <div class="offers__container container">
+    <div class="offers__header">
+      <h2 class="offers__title main__title"><span>14</span></h2>
+      <div class="offers__popular">
+        <!-- Скрытый чекбокс для управления состоянием без JS -->
+        <input
+          type="checkbox"
+          id="popular-toggle"
+          class="offers__popular-checkbox visually-hidden"
+          aria-label="Показать все популярные запросы"
+        />
+        <div class="popular__list">
+          <div class="offers__popular-first--line">
+            <div class="offers__popular-title">dyson стайлер для длинных волос</div>
+            <div class="offers__popular-title">dyson стайлер красный</div>
+            <div class="offers__popular-title">dyson hs01 airwrap complete</div>
+            <div class="offers__popular-title">фен щетка дайсон</div>
+          </div>
+          <div class="offers__popular-extra--line">
+            <!-- Вторая строка (появятся при клике) -->
+            <div class="offers__popular-title offers__popular-title--extra">dyson supersonic</div>
+            <div class="offers__popular-title offers__popular-title--extra">
+              насадки для дайсона
+            </div>
+            <div class="offers__popular-title offers__popular-title--extra">чехол для dyson</div>
+            <div class="offers__popular-title offers__popular-title--extra">чехол для dyson</div>
+            <!-- Кнопка-лейбл, меняющая текст через CSS -->
+          </div>
+          <div class="offers__button-wrapper">
+            <label for="popular-toggle" class="offers__button show-more__pink-button"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="offers__filter" id="sortSelect">
+      <!-- Шапка селекта -->
+      <div class="offers__filter-button">
+        <span class="offers__filter-text">Сначала популярные</span>
+        <img
+          src="icons/down-arrow.svg"
+          class="offers__filter-arrow"
+          width="10"
+          height="17"
+          alt=""
+        />
+      </div>
+
+      <!-- Выпадающий список -->
+      <ul class="offers__filter-list">
+        <li class="offers__filter-option offers__filter-option--selected" data-value="popular">
+          <span>Сначала популярные</span>
+          <span class="offers__filter-check">✓</span>
+        </li>
+        <li class="offers__filter-option" data-value="cheap">
+          <span>Сначала дешёвые</span>
+          <span class="offers__filter-check">✓</span>
+        </li>
+        <li class="offers__filter-option" data-value="expensive">
+          <span>Сначала дорогие</span>
+          <span class="offers__filter-check">✓</span>
+        </li>
+        <li class="offers__filter-option" data-value="new">
+          <span>Новинки</span>
+          <span class="offers__filter-check">✓</span>
+        </li>
+        <li class="offers__filter-option" data-value="rating">
+          <span>Высокий рейтинг</span>
+          <span class="offers__filter-check">✓</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="offers__main">
+      <ul class="offers__list offers__list-first--page">
+        <li class="offers__list-item" data-id="1" data-rating="4.5">
+          <article class="offers__info">
+            <div class="offers__image">
+              <img
+                src="content/offer-1.png"
+                width="440"
+                height="440"
+                alt="Синий фен Dyson с насадками"
+              />
+            </div>
+            <h3 class="offers__text">
+              Фен Dyson Supersonic HD07 синий медный с 5 насадками в чехле и расческами
+            </h3>
+            <div class="offers__booking">
+              <span class="offers__availability">В наличии</span>
+              <span class="discount__discount-amount">-15%</span>
+              <span class="offers__last-price" data-price="59990">59 990Р</span>
+              <span class="offers__previous-price" data-price="69990">69 990 Р</span>
+            </div>
+            <div class="offers__add-to-card">
+              <div class="offers__product-count">
+                <button
+                  class="count__btn count__btn--minus"
+                  type="button"
+                  aria-label="Уменьшить количество"
+                >
+                  −
+                </button>
+                <div class="offers__total-count">0</div>
+                <button
+                  class="count__btn count__btn--plus"
+                  type="button"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
+              <button class="offers__card-filling" type="button">В корзину</button>
+            </div>
+          </article>
+        </li>
+
+        <li class="offers__list-item" data-id="2" data-rating="5">
+          <article class="offers__info">
+            <div class="offers__image">
+              <img
+                src="content/offer-2.png"
+                width="440"
+                height="440"
+                alt="Серый фен DYSON с разными насадками"
+              />
+            </div>
+            <h3 class="offers__text">Фен Dyson Supersonic HD07 с 5 насадками и подставкой</h3>
+            <div class="offers__booking">
+              <span class="offers__availability">В наличии</span>
+              <span class="discount__discount-amount">-15%</span>
+              <span class="offers__last-price" data-price="47990">47 990Р</span>
+              <span class="offers__previous-price" data-price="51990">51 990 Р</span>
+            </div>
+            <div class="offers__add-to-card">
+              <div class="offers__product-count">
+                <button
+                  class="count__btn count__btn--minus"
+                  type="button"
+                  aria-label="Уменьшить количество"
+                >
+                  −
+                </button>
+                <div class="offers__total-count">0</div>
+                <button
+                  class="count__btn count__btn--plus"
+                  type="button"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
+              <button class="offers__card-filling" type="button">В корзину</button>
+            </div>
+          </article>
+        </li>
+        <li class="offers__list-item" data-id="3" data-rating="4.2">
+          <article class="offers__info">
+            <div class="offers__image">
+              <img
+                src="content/offer-3.png"
+                width="440"
+                height="440"
+                alt="Фиолетовый фен DYSON с разными насадками"
+              />
+            </div>
+            <h3 class="offers__text">
+              Фен Dyson Supersonic 4 насадки HD03 с чехлом для хранения цвет сирень
+            </h3>
+            <div class="offers__booking">
+              <span class="offers__availability">В наличии</span>
+              <span class="discount__discount-amount">-15%</span>
+              <span class="offers__last-price" data-price="46990">46 990Р</span>
+              <span class="offers__previous-price" data-price="51990">51 990 Р</span>
+            </div>
+            <div class="offers__add-to-card">
+              <div class="offers__product-count">
+                <button
+                  class="count__btn count__btn--minus"
+                  type="button"
+                  aria-label="Уменьшить количество"
+                >
+                  −
+                </button>
+                <div class="offers__total-count">0</div>
+                <button
+                  class="count__btn count__btn--plus"
+                  type="button"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
+              <button class="offers__card-filling" type="button">В корзину</button>
+            </div>
+          </article>
+        </li>
+        <li class="offers__list-item" data-id="1" data-rating="4.5">
+          <article class="offers__info">
+            <div class="offers__image">
+              <img
+                src="content/offer-1.png"
+                width="440"
+                height="440"
+                alt="Синий фен Dyson с насадками"
+              />
+            </div>
+            <h3 class="offers__text">
+              Фен Dyson Supersonic HD07 синий медный с 5 насадками в чехле и расческами
+            </h3>
+            <div class="offers__booking">
+              <span class="offers__availability">В наличии</span>
+              <span class="discount__discount-amount">-15%</span>
+              <span class="offers__last-price" data-price="59990">59 990Р</span>
+              <span class="offers__previous-price" data-price="69990">69 990 Р</span>
+            </div>
+            <div class="offers__add-to-card">
+              <div class="offers__product-count">
+                <button
+                  class="count__btn count__btn--minus"
+                  type="button"
+                  aria-label="Уменьшить количество"
+                >
+                  −
+                </button>
+                <div class="offers__total-count">0</div>
+                <button
+                  class="count__btn count__btn--plus"
+                  type="button"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
+              <button class="offers__card-filling" type="button">В корзину</button>
+            </div>
+          </article>
+        </li>
+        <li class="offers__list-item" data-id="2" data-rating="5">
+          <article class="offers__info">
+            <div class="offers__image">
+              <img
+                src="content/offer-2.png"
+                width="440"
+                height="440"
+                alt="Серый фен DYSON с разными насадками"
+              />
+            </div>
+            <h3 class="offers__text">Фен Dyson Supersonic HD07 с 5 насадками и подставкой</h3>
+            <div class="offers__booking">
+              <span class="offers__availability">В наличии</span>
+              <span class="discount__discount-amount">-15%</span>
+              <span class="offers__last-price" data-price="47990">47 990Р</span>
+              <span class="offers__previous-price" data-price="51990">51 990 Р</span>
+            </div>
+            <div class="offers__add-to-card">
+              <div class="offers__product-count">
+                <button
+                  class="count__btn count__btn--minus"
+                  type="button"
+                  aria-label="Уменьшить количество"
+                >
+                  −
+                </button>
+                <div class="offers__total-count">0</div>
+                <button
+                  class="count__btn count__btn--plus"
+                  type="button"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
+              <button class="offers__card-filling" type="button">В корзину</button>
+            </div>
+          </article>
+        </li>
+        <li class="offers__list-item" data-id="3" data-rating="4.2">
+          <article class="offers__info">
+            <div class="offers__image">
+              <img
+                src="content/offer-3.png"
+                width="440"
+                height="440"
+                alt="Фиолетовый фен DYSON с разными насадками"
+              />
+            </div>
+            <h3 class="offers__text">
+              Фен Dyson Supersonic 4 насадки HD03 с чехлом для хранения цвет сирень
+            </h3>
+            <div class="offers__booking">
+              <span class="offers__availability">В наличии</span>
+              <span class="discount__discount-amount">-15%</span>
+              <span class="offers__last-price" data-price="46990">46 990Р</span>
+              <span class="offers__previous-price" data-price="51990">51 990 Р</span>
+            </div>
+            <div class="offers__add-to-card">
+              <div class="offers__product-count">
+                <button
+                  class="count__btn count__btn--minus"
+                  type="button"
+                  aria-label="Уменьшить количество"
+                >
+                  −
+                </button>
+                <div class="offers__total-count">0</div>
+                <button
+                  class="count__btn count__btn--plus"
+                  type="button"
+                  aria-label="Увеличить количество"
+                >
+                  +
+                </button>
+              </div>
+              <button class="offers__card-filling" type="button">В корзину</button>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+    <div class="offers__minus-button">
+      <div class="offers__select-page">
+        <button class="select-page__previous-page" type="button" aria-label="Предыдущая страница">
+          <img src="icons/previous-page.svg" width="64" height="64" alt="" />
+        </button>
+        <button class="select-page__next-page" type="button" aria-label="Следующая страница">
+          <img src="icons/next-page.svg" width="64" height="64" alt="" />
+        </button>
+        <div class="select-page__page-number">1 из 3</div>
+      </div>
+    </div>
+  </div>
+</section>

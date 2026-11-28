@@ -78,6 +78,12 @@ function dyson_enqueue_assets()
     '1.0'
   );
   wp_enqueue_style(
+    'dyson-offers',
+    $theme_uri . '/css/blocks/offers.css',
+    array('dyson-globals'),
+    '1.0'
+  );
+  wp_enqueue_style(
     'dyson-advantages',
     $theme_uri . '/css/blocks/advantages.css',
     array('dyson-globals'),
@@ -86,6 +92,13 @@ function dyson_enqueue_assets()
   wp_enqueue_script(
     'dyson-burger-menu',
     $theme_uri . '/js/burger_menu.js',
+    array(),
+    '1.0',
+    true
+  );
+  wp_enqueue_script(
+    'dyson-offers__filter,',
+    $theme_uri . '/js/offers__filter.js',
     array(),
     '1.0',
     true
