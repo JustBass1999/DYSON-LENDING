@@ -89,6 +89,24 @@ function dyson_enqueue_assets()
     array('dyson-globals'),
     '1.0'
   );
+  wp_enqueue_style(
+    'dyson-reviews',
+    $theme_uri . '/css/blocks/reviews.css',
+    array('dyson-globals'),
+    '1.0'
+  );
+  wp_enqueue_style(
+    'dyson-faq',
+    $theme_uri . '/css/blocks/faq-section.css',
+    array('dyson-globals'),
+    '1.0'
+  );
+  wp_enqueue_style(
+    'dyson-news',
+    $theme_uri . '/css/blocks/news.css',
+    array('dyson-globals'),
+    '1.0'
+  );
   wp_enqueue_script(
     'dyson-burger-menu',
     $theme_uri . '/js/burger_menu.js',
@@ -99,6 +117,13 @@ function dyson_enqueue_assets()
   wp_enqueue_script(
     'dyson-offers__filter,',
     $theme_uri . '/js/offers__filter.js',
+    array(),
+    '1.0',
+    true
+  );
+  wp_enqueue_script(
+    'dyson-reviews,',
+    $theme_uri . '/js/reviews.js',
     array(),
     '1.0',
     true
