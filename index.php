@@ -572,10 +572,10 @@ get_header();
         <?php foreach ($news_items as $item): ?>
           <li class="news__item">
             <article class="news__article">
-              <img class="news__image" src="<?php echo esc_url($theme_uri . '/content/' . $item['img']); ?>" width="440" height="294"
-                alt="<?php echo esc_attr($item['alt']); ?>" />
+              <img class="news__image" src="<?php echo esc_url($theme_uri . '/content/' . $item['img']); ?>" width="440"
+                height="294" alt="<?php echo esc_attr($item['alt']); ?>" />
               <time class="news__date"
-                datetime="<?php echo esc_attr($item['datetime']); ?>"><?php echo esc_html($item['date']) ?></time>
+                datetime="<?php echo esc_attr($item['datetime']); ?>"><?php echo esc_html($item['date']); ?></time>
               <h3 class="news__article-title"><?php echo esc_html($item['title']) ?></h3>
               <p class="news__article-text">
                 <?php echo esc_html($item['text']) ?>
@@ -588,13 +588,59 @@ get_header();
       </ul>
       <div class="news__footer">
         <button class="news__more-btn show-more__big-button" type="button">
-          <span><?php echo esc_html('Показать еще') ?></span>
+          <span><?php echo esc_html('Показать еще'); ?></span>
           <img src="<?php echo esc_url($theme_uri); ?>/icons/show-more-arrow.svg" width="25" height="25" alt=""
             aria-hidden="true" />
         </button>
       </div>
     </div>
   </section>
+
+  <!-- Секция form -->
+  <section class="form">
+    <div class="form__container container">
+      <!-- Форма 1: Свяжитесь с нами -->
+      <form class="form__contact-us" action="#" method="post">
+        <h2 class="form__title"><?php echo esc_html('Свяжитесь с нами'); ?></h2>
+        <div class="form__fields">
+          <label for="user-name" class="visually-hidden"><?php echo esc_html('Ваше имя'); ?></label>
+          <input class="form__input" type="text" id="user-name" name="name"
+            placeholder="<?php echo esc_attr('Ваше имя'); ?>" required />
+          <label for="user-phone" class="visually-hidden"><?php echo esc_html('Ваш номер телефона'); ?></label>
+          <input class="form__input" type="tel" id="user-phone" name="phone"
+            placeholder="<?php echo esc_attr('Ваш номер телефона'); ?>" required />
+          <button type="submit" class="form__button"><?php echo esc_html('Оставить заявку'); ?></button>
+        </div>
+      </form>
+
+      <!-- Форма 2: Подписка на новости -->
+      <form class="form__subscribe" action="#" method="post">
+        <h2 class="form__title"><?php echo esc_html('Подпишитесь на новости'); ?></h2>
+        <div class="form__fields">
+          <label for="user-mail" class="visually-hidden"><?php echo esc_html('Ваш e-mail'); ?></label>
+          <input class="form__input" type="email" id="user-mail" name="email"
+            placeholder="<?php echo esc_attr('Ваш e-mail'); ?>" required />
+          <button type="submit" class="form__button"><?php echo esc_html('Подписаться'); ?></button>
+        </div>
+        <label class="form__checkbox-label">
+          <input type="checkbox" class="form__checkbox" name="privacy_accepted" required />
+          <span class="form__custom-checkbox">
+            <svg class="form__checkbox-icon" width="11" height="7" viewBox="0 0 11 7" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M10.8047 0.186387C11.0651 0.434902 11.0651 0.837825 10.8047 1.08634L4.80474 6.81361C4.54439 7.06213 4.12228 7.06213 3.86193 6.81361L0.195262 3.31361C-0.0650874 3.0651 -0.0650874 2.66217 0.195262 2.41366C0.455612 2.16514 0.877722 2.16514 1.13807 2.41366L4.33333 5.46368L9.86193 0.186387C10.1223 -0.0621289 10.5444 -0.0621289 10.8047 0.186387Z"
+                fill-rule="evenodd" clip-rule="evenodd" fill="#C5358C" />
+            </svg>
+          </span>
+          <span class="form__rights">
+            <?php echo esc_html('Я ознакомлен(а) с политикой конфиденциальности и согласен(а) с обработкой
+            персональных данных'); ?>
+          </span>
+        </label>
+      </form>
+    </div>
+  </section>
+
 
 
 </main>
