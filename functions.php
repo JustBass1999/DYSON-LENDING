@@ -113,6 +113,12 @@ function dyson_enqueue_assets()
     array('dyson-globals'),
     '1.0'
   );
+  wp_enqueue_style(
+    'dyson-footer',
+    $theme_uri . '/css/blocks/footer.css',
+    array('dyson-globals'),
+    '1.0'
+  );
   wp_enqueue_script(
     'dyson-burger-menu',
     $theme_uri . '/js/burger_menu.js',
