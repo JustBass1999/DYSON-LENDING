@@ -9,6 +9,16 @@
   z-index: 3;
 }
 
+body.admin-bar .header {
+  top: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .header {
+    top: 46px;
+  }
+}
+
 .header__container {
   display: flex;
   justify-content: space-between;
@@ -150,13 +160,13 @@
 @media (width<=768px) {
   .header__menu {
     min-width: 200px;
-    padding-top: 80px;
+    /* padding-top: 80px; */
   }
 }
 @media (width<=540px) {
   .header__menu {
     min-width: 175px;
-    padding-top: 60px;
+    /* padding-top: 60px; */
   }
 }
 

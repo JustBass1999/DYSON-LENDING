@@ -7,71 +7,115 @@ get_header();
 <main class="main">
   <!-- Секция hero -->
   <section class="hero">
+    <?php
+    $hero_banner_desktop = get_field('hero_banner_desktop') ?: ($theme_uri . '/images/main-banner.png');
+    $hero_banner_mobile = get_field('hero_banner_mobile') ?: ($theme_uri . '/images/main-banner.webp');
+    ?>
     <div class="hero__inner">
       <picture class="hero__bg">
-        <source media="(max-width: 540px)" srcset="<?php echo esc_url($theme_uri); ?>/images/main-banner.webp"
-          type="image/webp" />
-        <img width="997" height="850" src="<?php echo esc_url($theme_uri); ?>/images/main-banner.png" alt=""
-          aria-hidden="true" fetchpriority="high" />
+        <source media="(max-width: 540px)" srcset="<?php echo esc_url($hero_banner_mobile); ?>" />
+        <img width="997" height="850" src="<?php echo esc_url($hero_banner_desktop); ?>" alt="" aria-hidden="true"
+          fetchpriority="high" />
       </picture>
+      <?php
+      $hero_title = get_field('hero_title') ?: 'Уникальные технологии для ухода за волосами';
+      $hero_description = get_field('hero_description') ?: 'Идеальная укладка для всех типов волос вместе с Dyson';
+      $hero_button_text = get_field('hero_button_text') ?: 'Подробнее';
+      ?>
       <div class="hero__content">
-        <h1 class="hero__title">Уникальные технологии для ухода за волосами</h1>
-        <p class="hero__description">Идеальная укладка для всех типов волос вместе с Dyson</p>
-        <button class="hero__button" type="button">Подробнее</button>
+        <h1 class="hero__title"><?php echo esc_html($hero_title); ?></h1>
+        <p class="hero__description"><?php echo esc_html($hero_description); ?></p>
+        <button class="hero__button" type="button"><?php echo esc_html($hero_button_text); ?></button>
       </div>
     </div>
   </section>
   <!-- Секция content -->
   <section class="content">
-    <?php
-    $cards = array(
-      array(
-        'img' => 'styler-info.png',
-        'alt' => 'Акционные предложения от фирмы DYSON',
-        'title' => 'Акции',
-        'info' => 'Подробнее',
-        'url' => '#'
-      ),
-      array(
-        'img' => 'fan-info.png',
-        'alt' => 'Фен фирмы Dyson',
-        'title' => 'Фены',
-        'info' => 'Подробнее',
-        'url' => '#'
-      ),
-      array(
-        'img' => 'styler-item.png',
-        'alt' => 'Стайлер фирмы Dyson',
-        'title' => 'Стайлеры',
-        'info' => 'Подробнее',
-        'url' => '#'
-      ),
-      array(
-        'img' => 'hair-straightener.png',
-        'alt' => 'Выпрямитель фирмы Dyson',
-        'title' => 'Выпрямители',
-        'info' => 'Подробнее',
-        'url' => '#'
-      )
-    );
-    ?>
     <div class="container content__container">
-      <?php foreach ($cards as $card): ?>
-        <a class="content__article" href="<?php echo esc_url($card['url']); ?>">
-          <img width="325" height="325" class="content-img"
-            src="<?php echo esc_url($theme_uri . '/images/content/' . $card['img']); ?>"
-            alt="<?php echo esc_attr($card['alt']); ?>" />
-          <div class="content__text">
-            <h2 class="content__title"><?php echo esc_html($card['title']); ?></h2>
-            <span class="content__info"><?php echo esc_html($card['info']); ?></span>
-          </div>
-        </a>
-      <?php endforeach; ?>
+
+      <?php $acf_cards = get_field('content_cards');
+      if ($acf_cards): ?>
+        <?php foreach ($acf_cards as $card): ?>
+          <!-- СЮДА пойдёт цикл foreach для карточек из ACF -->
+          <?php $img_url = !empty($card['img']['url']) ? $card['img']['url'] : ($theme_uri . '/images/content/styler-info.png');
+          $img_alt = !empty($card['img']['alt']) ? $card['img']['alt'] : $card['title'] ?? '';
+          $title = $card['title'] ?? '';
+          $info = !empty($card['info']) ? $card['info'] : 'Подробнее';
+          $url = !empty($card['url']) ? $card['url'] : '#';
+          ?>
+          <a class="content__article" href="<?php echo esc_url($url); ?>">
+            <img width="325" height="325" class="content-img" src="<?php echo esc_url($img_url); ?>"
+              alt="<?php echo esc_attr($img_alt); ?>" />
+            <div class="content__text">
+              <h2 class="content__title"><?php echo esc_html($title); ?></h2>
+              <span class="content__info"><?php echo esc_html($info); ?></span>
+            </div>
+          </a>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <!-- СЮДА пойдёт запасной массив и цикл foreach, как было раньше -->
+        <?php
+        $cards = array(
+          array(
+            'img' => 'styler-info.png',
+            'alt' => 'Акционные предложения от фирмы DYSON',
+            'title' => 'Акции',
+            'info' => 'Подробнее',
+            'url' => '#'
+          ),
+          array(
+            'img' => 'fan-info.png',
+            'alt' => 'Фен фирмы Dyson',
+            'title' => 'Фены',
+            'info' => 'Подробнее',
+            'url' => '#'
+          ),
+          array(
+            'img' => 'styler-item.png',
+            'alt' => 'Стайлер фирмы Dyson',
+            'title' => 'Стайлеры',
+            'info' => 'Подробнее',
+            'url' => '#'
+          ),
+          array(
+            'img' => 'hair-straightener.png',
+            'alt' => 'Выпрямитель фирмы Dyson',
+            'title' => 'Выпрямители',
+            'info' => 'Подробнее',
+            'url' => '#'
+          )
+        ); ?>
+        <?php foreach ($cards as $card): ?>
+          <a class="content__article" href="<?php echo esc_url($card['url']); ?>">
+            <img width="325" height="325" class="content-img"
+              src="<?php echo esc_url($theme_uri . '/images/content/' . $card['img']); ?>"
+              alt="<?php echo esc_attr($card['alt']); ?>" />
+            <div class="content__text">
+              <h2 class="content__title"><?php echo esc_html($card['title']); ?></h2>
+              <span class="content__info"><?php echo esc_html($card['info']); ?></span>
+            </div>
+          </a>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </div>
   </section>
 
   <!-- Секция expert -->
   <section class="expert">
+    <?php 
+    $expert_title = get_field('expert_title') ?: 'Мнение экспертов о технике Dyson';
+    $expert_text_field = get_field('expert_text');
+    $rows = !empty($expert_text_field) ? explode("\n", $expert_text_field) : $expert_paragraphs;
+    foreach ($rows as $row): ?>
+      <p class="expert__text">
+        <?php echo esc_html($row); ?>
+      </p>
+    <?php endforeach; ?>
+
+    <!--  можно разбить эту строку на массив абзацев с помощью explode() и почистить лишние пустые строки:
+Забираем значение заголовка через get_field('expert_title') (с запасным вариантом 'Мнение экспертов о технике Dyson').
+Забираем get_field('expert_text'). Если поле в ACF не пустое — разбиваем его на строки, убираем случайные пустые строки/пробелы по краям и получаем готовый массив строк, который выводим тем же циклом foreach.
+Если в ACF поле expert_text пока пустое — используем твой готовый массив $expert_paragraphs из 4 абзацев. -->
     <?php $expert_paragraphs = array(
       'Сегодня многие стилисты и салоны красоты в своей работе используют технику от Dyson.',
       'Несмотря на высокую стоимость, техника Dyson помогает экономить. Мастера тратят меньше времени на сушку и укладку волос, благодаря чему успевают обслужить большее количество клиентов. Также устройства от Dyson потребляют значительно меньше электроэнергии, не теряя свою мощность.',
@@ -80,7 +124,7 @@ get_header();
     ); ?>
     <div class="expert__container container">
       <div class="expert__content">
-        <h2 class="expert__title main__title"><?php echo esc_html('Мнение экспертов о технике Dyson'); ?></h2>
+        <h2 class="expert__title main__title"><?php echo esc_html($expert_title); ?></h2>
         <?php foreach ($expert_paragraphs as $paragraph): ?>
           <p class="expert__text">
             <?php echo esc_html($paragraph); ?>

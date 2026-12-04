@@ -127,14 +127,21 @@ function dyson_enqueue_assets()
     true
   );
   wp_enqueue_script(
-    'dyson-offers__filter,',
+    'dyson-news-js',
+    $theme_uri . '/js/news.js',
+    array(),
+    '1.0',
+    true
+  );
+  wp_enqueue_script(
+    'dyson-offers__filter',
     $theme_uri . '/js/offers__filter.js',
     array(),
     '1.0',
     true
   );
   wp_enqueue_script(
-    'dyson-reviews,',
+    'dyson-reviews',
     $theme_uri . '/js/reviews.js',
     array(),
     '1.0',
